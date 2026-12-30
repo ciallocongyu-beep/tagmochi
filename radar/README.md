@@ -6,13 +6,19 @@ Radar is a static dashboard in English, 简体中文, 繁體中文, 日本語 an
 
 ## What the numbers mean
 
-* A target is an image **tag**, so multiple versions of the same repository can appear. The watch list is curated. Search works within the snapshot. Use the CLI or Windows app to inspect an unlisted image.
+* A target is an image **tag**, so multiple versions of the same repository can appear. The watch list is curated. Search works within the snapshot. Choose **Live lookup** for an unlisted tag. Read [API and privacy notes](api/README.md).
 * Bare Docker Hub names default to `:latest`. Add a single tag such as `timescale/timescaledb:latest-pg16` to follow a different release line. A daily check compares that tag with its last readable observation on an earlier UTC day. A lost target or a repeated declaration is flagged. Build revisions within the same Windows OS build family count as the same platform.
 * Use `target,baseline,` to check for losses against a fixed version or `target,,mirror` to check both directions across registries. Fixed examples are rechecked each day. A difference may be intentional and is not necessarily new.
-* For the rolling targets, the builder requests the first 100 Docker Hub tag records and offers a sample of up to ten additional version tags. The TagMochi CLI parses public metadata. If the monitored tag is missing from the sample it is queried separately. The list is not a complete version index.
+* For the rolling targets, the builder requests the first 100 Docker Hub tag records and offers up to 26 sampled tags including common aliases. The TagMochi CLI parses public metadata. If the monitored tag is missing from the sample it is queried separately. The list is not a complete version index.
 * The table summarizes common Linux platforms. Open the row for the full platform list, registry links and manifest digests. A check reads declarations only. It never pulls layers or launches containers. An unreadable result remains unverified. Comparisons skip days without a readable target.
 * The seven-day view shows a change to the monitored digest observed in the last seven UTC calendar days. The first snapshot establishes a baseline. A rebuilt image may still support exactly the same platforms.
 * Each published file includes the most recent 30 UTC calendar days of observations. The separate [radar-data branch](https://github.com/ciallocongyu-beep/tagmochi/tree/radar-data) stores the rolling window in `history.json`. Earlier versions may remain in Git history. Only public registry metadata belongs here.
+
+## Looking up your own images
+
+Use **Live lookup** to query a public image by exact reference. **Import Compose** parses a local YAML file, combines duplicate references and their target platforms, and previews any exact matches in the daily snapshot. The web app checks up to 30 selected images per batch. File contents, service names and environment blocks stay in the browser. Configuration is never executed. Review the default platform, skipped services and variable defaults. Include files, overrides and local environment interpolation are outside this single-file preview.
+
+Each suggested tag has metadata listing all requested platforms. Up to three suggestions are selected from available samples, favouring the same release line, image flavour and a nearby previous patch. Older versions may be incompatible with current data. A suggestion never changes the deployment. For exact behaviour, see [the shared matcher](../ui/images.js).
 
 ## Publishing
 

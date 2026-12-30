@@ -10,6 +10,9 @@ on:
       - 'check.go'
       - 'source.go'
       - 'ui/mark.svg'
+      - 'ui/features.*'
+      - 'ui/images.js'
+      - 'ui/yaml.min.js'
       - '.github/workflows/radar.yml'
 
 permissions: {}
@@ -48,6 +51,7 @@ jobs:
       - name: Refresh public metadata and render the site
         run: |
           python3 -u radar/build.py --cli "$RUNNER_TEMP/tagmochi" --history "$RUNNER_TEMP/history.json" --out "$RUNNER_TEMP/site"
+          RADAR_DATA="$RUNNER_TEMP/site/data.json" node --test scripts/features_test.mjs
           python3 radar/verify.py "$RUNNER_TEMP/site" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

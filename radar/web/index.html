@@ -18,7 +18,11 @@
     <title>TagMochi Radar</title>
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="radar.css" />
+    <link rel="stylesheet" href="features.css" />
+    <script src="yaml.min.js" defer></script>
+    <script src="features.js" defer></script>
     <script src="i18n.js" defer></script>
+    <script src="images.js" defer></script>
     <script src="radar.js" defer></script>
   </head>
   <body>
@@ -64,17 +68,23 @@
           <div class="copy">
             <h1 id="title">TagMochi Radar</h1>
             <div id="summary">Checking the latest snapshot…</div>
-            <div class="search">
-              <span id="lens"></span
-              ><input
-                type="search"
-                id="query"
-                autocomplete="off"
-                spellcheck="false"
-                aria-label="Search"
-              /><kbd>/</kbd>
+            <div class="tm-search">
+              <div class="search">
+                <span id="lens"></span
+                ><input
+                  type="search"
+                  id="query"
+                  autocomplete="off"
+                  spellcheck="false"
+                  aria-label="Search"
+                /><kbd>/</kbd>
+              </div>
+              <div id="tmLive"></div>
             </div>
-            <div id="shortcuts"></div>
+            <div class="tm-short">
+              <div id="shortcuts"></div>
+              <div id="tmCompose"></div>
+            </div>
           </div>
           <img class="art" src="station.svg" alt="" width="524" height="288" />
         </div>

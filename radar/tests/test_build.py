@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build import merge, targets
+from build import merge, targets, distinct_samples
 
 
 def row(platforms=None, digest='a', kind='daily', other=None):
@@ -67,6 +67,16 @@ class History(unittest.TestCase):
         merge([a], {}, '2026-11-01')
         self.assertEqual(a['lost'], ['linux/arm/v7'])
         self.assertEqual(a['added'], [])
+
+    def test_explicit_observation_wins_over_sample(self):
+        rows = [
+            {'ref': 'demo:latest', 'image': {'ref': 'demo:latest'},
+             'tags': [{'ref': 'demo:1.0.1'}, {'ref': 'demo:1.0.2'}]},
+            {'ref': 'demo:1.0.2', 'image': {'ref': 'demo:1.0.2'}, 'tags': [{'ref': 'demo:1.0.1'}]},
+        ]
+        distinct_samples(rows)
+        self.assertEqual(rows[0]['tags'], [{'ref': 'demo:1.0.1'}])
+        self.assertEqual(rows[1]['tags'], [])
 
     def test_watchlist(self):
         self.assertTrue(any(m for _,_,m in targets()))

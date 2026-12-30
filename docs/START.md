@@ -1,4 +1,4 @@
-# TagMochi 0.4.0
+# TagMochi 0.5.0
 
 [简体中文](guide.zh-CN.md) · [English](guide.en.md) · [日本語](guide.ja.md) · [한국어](guide.ko.md) · [繁體中文](guide.zh-TW.md)
 

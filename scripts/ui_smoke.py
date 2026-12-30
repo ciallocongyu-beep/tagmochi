@@ -65,10 +65,24 @@ def check_pages(browser, url, captures):
             page.set_viewport_size({"width": width, "height": 800})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         capture("home-" + lang)
+        page.locator('[data-tm="live"]').first.click()
+        page.fill("#tmRef", "file:not-a-registry")
+        page.click("#tmCheck")
+        assert page.locator("#tmError").inner_text()
+        page.click('[data-tm="close"]')
+        page.locator('[data-tm="compose"]').first.click()
+        page.locator("#tmFile").set_input_files(str(Path(__file__).resolve().parents[1] / "examples/compose.yaml"))
+        page.wait_for_selector("[data-tm-entry]")
+        assert page.locator("[data-tm-entry]").count() == 3
+        assert "local-build" in page.locator("#tmSelected").inner_text()
+        page.click("#tmToggle")
+        assert page.is_disabled("#tmRun")
+        page.click('[data-tm="close"]')
         page.keyboard.press("F1")
         page.wait_for_selector("#findHelp")
         assert page.locator("h1").inner_text() == word
-        assert page.locator(".topic").count() == 9
+        assert page.locator(".topic").count() == 11
+        assert "Compose" in page.locator(".topic").last.text_content()
         capture("guide-" + lang)
         page.fill("#findHelp", "429")
         assert page.locator(".topic:visible").count() == 1

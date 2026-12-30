@@ -48,7 +48,7 @@ func (s *localServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		if name == "" {
 			name = "index.html"
 		}
-		typ := map[string]string{"index.html": "text/html; charset=utf-8", "style.css": "text/css", "app.js": "text/javascript; charset=utf-8", "lang.js": "text/javascript; charset=utf-8", "mark.svg": "image/svg+xml", "empty.svg": "image/svg+xml", "help.js": "text/javascript; charset=utf-8", "guide.js": "text/javascript; charset=utf-8", "learn.css": "text/css"}[name]
+		typ := map[string]string{"index.html": "text/html; charset=utf-8", "style.css": "text/css", "app.js": "text/javascript; charset=utf-8", "lang.js": "text/javascript; charset=utf-8", "mark.svg": "image/svg+xml", "empty.svg": "image/svg+xml", "help.js": "text/javascript; charset=utf-8", "guide.js": "text/javascript; charset=utf-8", "learn.css": "text/css", "images.js": "text/javascript; charset=utf-8", "yaml.min.js": "text/javascript", "features.js": "text/javascript; charset=utf-8", "features.css": "text/css"}[name]
 		b, e := static.ReadFile("ui/" + name)
 		if e != nil || typ == "" || r.Method != "GET" {
 			http.NotFound(w, r)
@@ -68,6 +68,11 @@ func (s *localServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
+	if q.Op == "lookup" {
+		c := &http.Client{Timeout: 10 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+		json.NewEncoder(w).Encode(quickLookup(c, q.Image))
+		return
+	}
 	if q.Op == "quit" {
 		s.monitor.Lock()
 		busy := len(s.monitor.active) > 0

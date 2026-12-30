@@ -30,7 +30,7 @@ def guide(locale, data):
               "**seafileltd/sdoc-server**　2.0.9 → 2.0.10",
               "- **AMD64**　" + tr("yesDemo") + "\n- **ARM64**　" + tr("noDemo"),
               "## " + tr("topics")]
-    for n in range(9):
+    for n in range(11):
         parts.extend(["### " + tr(f"q{n}"), tr(f"a{n}")])
         if n in SAMPLES:
             parts.append("~~~text\n" + SAMPLES[n] + "\n~~~")

@@ -1,0 +1,12 @@
+# Sample only. TagMochi reads the references locally and never runs these services.
+services:
+  proxy:
+    image: nginx:alpine
+    platform: linux/amd64
+  cache:
+    image: redis:alpine
+  office:
+    image: seafileltd/sdoc-server:${SDOC_VERSION:-2.0.10}
+    platform: linux/arm64
+  local-build:
+    build: ./local-app

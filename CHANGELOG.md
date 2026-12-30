@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Corrected exact tag selection in Radar and added a check across every sampled tag before deployment.
+- Added on-demand public lookups in Radar and the desktop app. Results distinguish unreadable metadata, mirror responses and old snapshots.
+- Added platform-based version suggestions, local Compose previews, selected-service checks, and desktop project import.
+- Updated the five interface languages, in-app help and CLI guides. The Windows package includes an example Compose file.
+
 ## 0.4.0
 
 - Renamed the local container-checking project to **TagMochi**, with a new icon and a simplified first-run screen.

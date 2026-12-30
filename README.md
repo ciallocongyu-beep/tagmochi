@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://ciallocongyu-beep.github.io/tagmochi/?lang=en"><img src="docs/img/open-radar-en.svg" width="208" alt="Open TagMochi Radar"></a>
-  <a href="https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.4.0/TagMochi-0.4.0-Windows-x64.zip"><img src="docs/img/windows-zip-en.svg" width="208" alt="Download the Windows x64 ZIP"></a>
+  <a href="https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.5.0/TagMochi-0.5.0-Windows-x64.zip"><img src="docs/img/windows-zip-en.svg" width="208" alt="Download the Windows x64 ZIP"></a>
 </p>
 
 <p align="center">
@@ -22,6 +22,13 @@ TagMochi checks public image manifests on Docker Hub, GHCR and Quay. Spot a miss
 
 [![TagMochi Radar with search and platform filters](docs/img/radar-en.png)](https://ciallocongyu-beep.github.io/tagmochi/?lang=en)
 
+## What’s new in 0.5.0
+
+- **Exact tag search** keeps `node:22.24.0` separate from `node:22.24.0-trixie`. You can paste a simple `docker pull` command.
+- **Live lookup** checks public Docker Hub, GHCR and Quay images without saving a project. Desktop contacts registries directly. [Radar](https://ciallocongyu-beep.github.io/tagmochi/?lang=en) sends selected public references to [TagMochi Lookup](https://tagmochi-lookup.bravebench16.chatgpt.site/). A labelled [Google mirror](https://docs.cloud.google.com/artifact-registry/docs/pull-cached-dockerhub-images) may supply cached data when Docker Hub is unavailable.
+- **Alternative tags** must list every required platform. Inspect and recheck a candidate before changing a deployment. Platform metadata cannot establish application or database compatibility.
+- **Import Compose** opens [a Compose file](examples/compose.yaml) locally. Review the services, fallback platform and selected images before checking. Radar handles 30 selected images per batch. Desktop can add the selected images to your schedule.
+
 ## TagMochi Radar · daily checks
 
 [English](https://ciallocongyu-beep.github.io/tagmochi/?lang=en) · [简体中文](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-CN) · [繁體中文](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-TW) · [日本語](https://ciallocongyu-beep.github.io/tagmochi/?lang=ja) · [한국어](https://ciallocongyu-beep.github.io/tagmochi/?lang=ko)
@@ -30,13 +37,13 @@ TagMochi checks public image manifests on Docker Hub, GHCR and Quay. Spot a miss
 2. Open a row to compare tags, inspect history or copy a link or README badge. Stars are saved in your browser. **Export CSV** includes all filtered rows.
 3. **Differences** includes fixed comparisons. **7-day changes** tracks observed digest changes. History starts on the first check and covers up to 30 days.
 
-The [daily workflow](https://github.com/ciallocongyu-beep/tagmochi/actions/workflows/radar.yml) checks a [curated list](radar/images.txt) at 01:23 UTC. Radar shows the most recent published snapshot. Platform declarations cannot guarantee startup. Use the desktop app or CLI for other public tags.
+The [daily workflow](https://github.com/ciallocongyu-beep/tagmochi/actions/workflows/radar.yml) checks a [curated list](radar/images.txt) at 01:23 UTC. Radar shows the most recent published snapshot. Platform declarations cannot guarantee startup. For other public tags, choose **Live lookup** or use the desktop app or CLI.
 
 Live badge for `nginx:latest` · [![nginx:latest](https://ciallocongyu-beep.github.io/tagmochi/badges/28327d2d1d887596.svg)](https://ciallocongyu-beep.github.io/tagmochi/?lang=en&image=nginx%3Alatest)
 
 ## Get started on Windows
 
-1. Download the [Windows x64 ZIP](https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.4.0/TagMochi-0.4.0-Windows-x64.zip), extract it and open **TagMochi.exe**. The binaries are unsigned. The desktop needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). If you only have the source files, see [Build from source](docs/build.md).
+1. Download the [Windows x64 ZIP](https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.5.0/TagMochi-0.5.0-Windows-x64.zip), extract it and open **TagMochi.exe**. The binaries are unsigned. The desktop needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). If you only have the source files, see [Build from source](docs/build.md).
 2. Select **Try offline demo**. Switch between Intel / AMD and ARM64 to see why the same release can produce two different results. Nothing is added to your history.
 3. To check a live image, leave **nginx:alpine** in the box or paste a public image name and select **Add and check**. Open the row to see the platforms and digest.
 

@@ -86,3 +86,11 @@ Quit the app, paste the path below into File Explorer and copy projects.json and
 ~~~text
 %LOCALAPPDATA%\TagMochi
 ~~~
+
+### How do I check a tag and find alternatives?
+
+Choose Live lookup, enter a public image, set the target platform and choose Check now. Desktop looks up the registry directly and does not save this check. Up to three sampled alternatives list all requested platforms and preserve a specified major version and flavour. Recheck or copy a candidate before deciding. Check application and data migration requirements separately. The web version identifies cached Google mirror results when Docker Hub is unavailable.
+
+### How do I import Docker Compose?
+
+Choose Import Compose and select a .yml or .yaml file. TagMochi reads service images and platforms locally, merges duplicates and uses your fallback platform when none is specified. It never executes the configuration, uploads the file or reads .env. Review marked variable defaults. Unresolved variables, build-only services and unsupported registries are skipped. Confirm with Add and check. Each file is limited to 2 MiB and 1,000 services. Desktop skips existing projects. Radar checks up to 30 selected images at a time without saving them.

@@ -36,7 +36,7 @@ def build(out, rsrc):
     prefix = f"TagMochi-{VERSION}"
     bundle = out / f"{prefix}-Windows-x64.zip"
     files = [out / "TagMochi.exe", out / "tagmochi-cli.exe", ROOT / "LICENSE", ROOT / "NOTICE.md",
-             ROOT / "GO-LICENSE.txt", ROOT / "examples/projects.csv", ROOT / "docs/START.md",
+             ROOT / "GO-LICENSE.txt", ROOT / "examples/projects.csv", ROOT / "examples/compose.yaml", ROOT / "docs/START.md",
              *sorted((ROOT / "docs").glob("guide.*.md")), *sorted((ROOT / "licenses").glob("*"))]
     with zipfile.ZipFile(bundle, "w") as package:
         for file in files:

@@ -1167,3 +1167,102 @@ h3 {
     max-width: 86px;
   }
 }
+.tm-search,
+.tm-short {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tm-search {
+  background: white;
+  padding-right: 6px;
+  border-radius: 11px;
+  box-shadow: 0 4px 10px #051b2338;
+}
+.tm-search .search {
+  min-width: 0;
+  flex: 1;
+  box-shadow: none;
+}
+.tm-search:focus-within {
+  box-shadow: 0 0 0 3px #76e8c2;
+}
+.tm-short {
+  justify-content: space-between;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.tm-short #shortcuts {
+  margin: 0;
+}
+#tmLive .tm-btn {
+  font-size: 15px;
+  min-height: 42px;
+  white-space: nowrap;
+  background: #087361;
+  color: white;
+  border: 0;
+  padding: 0 18px;
+}
+#tmLive .tm-btn:hover {
+  background: #045549;
+}
+#tmCompose .tm-btn {
+  min-height: 29px;
+  padding: 0 1px;
+  background: transparent;
+  color: #a5f6d7;
+  border: 0;
+  font-size: 14px;
+}
+#tmCompose .tm-btn:before {
+  content: '+';
+  font-size: 18px;
+  line-height: 1;
+  margin-right: 5px;
+}
+#tmCompose .tm-btn:hover {
+  text-decoration: underline;
+}
+#tmCompose .tm-btn:focus-visible {
+  outline-color: #a6f6df;
+}
+@media (max-width: 650px) {
+  .tm-short {
+    gap: 6px;
+    margin-top: 9px;
+  }
+  #tmLive .tm-btn {
+    min-height: 36px;
+    font-size: 14px;
+    padding: 0 11px;
+  }
+  .tm-search {
+    gap: 2px;
+  }
+  #tmCompose .tm-btn {
+    font-size: 13px;
+  }
+  #shortcuts button:last-child {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .tm-short #shortcuts span {
+    display: none;
+  }
+  #shortcuts button {
+    padding: 0 6px;
+  }
+  #tmLive .tm-btn {
+    font-size: 13px;
+  }
+  .tm-search #query {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .tm-short #shortcuts button:nth-child(3) {
+    display: none;
+  }
+}

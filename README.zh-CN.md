@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-CN"><img src="docs/img/open-radar-zh-CN.svg" width="208" alt="打开 TagMochi Radar 在线查询"></a>
-  <a href="https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.4.0/TagMochi-0.4.0-Windows-x64.zip"><img src="docs/img/windows-zip-zh-CN.svg" width="208" alt="下载 Windows x64 免安装 ZIP"></a>
+  <a href="https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.5.0/TagMochi-0.5.0-Windows-x64.zip"><img src="docs/img/windows-zip-zh-CN.svg" width="208" alt="下载 Windows x64 免安装 ZIP"></a>
 </p>
 
 <p align="center">
@@ -22,6 +22,13 @@ TagMochi 检查 Docker Hub、GHCR 和 Quay 上的公开镜像清单，帮你发�
 
 [![TagMochi Radar 在线查询和平台筛选](docs/img/radar-zh-CN.png)](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-CN)
 
+## 0.5.0 新功能
+
+- **精确搜索** 会区分 `node:22.24.0` 和 `node:22.24.0-trixie`。也可以粘贴简单的 `docker pull` 命令。
+- **实时查询** 支持 Docker Hub、GHCR 和 Quay 的公开镜像，无需保存项目。桌面版直连仓库。网页将选中的公开镜像名发给 [TagMochi 查询服务](https://tagmochi-lookup.bravebench16.chatgpt.site/)。Docker Hub 受限时会标明 [Google 公共镜像缓存](https://docs.cloud.google.com/artifact-registry/docs/pull-cached-dockerhub-images)，数据可能滞后。
+- **兼容版本推荐** 只列出声明了全部目标平台的候选标签。切换前可点按钮复查，应用与数据库兼容性仍需另外确认。
+- **导入 Compose** 在本地解析 [.yaml 或 .yml 文件](examples/compose.yaml)，预览服务和平台，勾选后再检测。网页每批最多查询 30 个镜像，桌面版可直接加入项目。
+
 ## 在线雷达 · 每天自动检测
 
 [English](https://ciallocongyu-beep.github.io/tagmochi/?lang=en) · [简体中文](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-CN) · [繁體中文](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-TW) · [日本語](https://ciallocongyu-beep.github.io/tagmochi/?lang=ja) · [한국어](https://ciallocongyu-beep.github.io/tagmochi/?lang=ko)
@@ -30,13 +37,13 @@ TagMochi 检查 Docker Hub、GHCR 和 Quay 上的公开镜像清单，帮你发�
 2. 点一行对比标签、看近期记录、复制链接或 README 徽章。星标保存在本浏览器。点 **导出 CSV** 保存所有筛选结果。
 3. **平台差异** 包含固定版本和跨仓库对照。**近 7 天变化** 展示最近观测到的摘要变更。首次检测从当天开始积累记录，最长显示 30 天。
 
-[每日任务](https://github.com/ciallocongyu-beep/tagmochi/actions/workflows/radar.yml) 计划在北京时间 09:23 更新[收录清单](radar/images.txt)。页面显示最近一轮数据。清单仅反映发布者声明的平台，实际启动仍需验证。需要检测其他公开镜像时，可以用下方桌面版或命令行。
+[每日任务](https://github.com/ciallocongyu-beep/tagmochi/actions/workflows/radar.yml) 计划在北京时间 09:23 更新[收录清单](radar/images.txt)。页面显示最近一轮数据。清单仅反映发布者声明的平台，实际启动仍需验证。查其他公开镜像时，点“实时查询”或用桌面版、命令行。
 
 实时徽章示例 `nginx:latest` · [![nginx:latest](https://ciallocongyu-beep.github.io/tagmochi/badges/28327d2d1d887596.svg)](https://ciallocongyu-beep.github.io/tagmochi/?lang=zh-CN&image=nginx%3Alatest)
 
 ## 第一次使用 Windows 版
 
-1. 下载 [Windows x64 压缩包](https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.4.0/TagMochi-0.4.0-Windows-x64.zip)，解压后双击 **TagMochi.exe**。当前发行文件未签名。如果拿到的是源码，可按[编译指南](docs/build.md)构建。桌面版需要 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+1. 下载 [Windows x64 压缩包](https://github.com/ciallocongyu-beep/tagmochi/releases/download/v0.5.0/TagMochi-0.5.0-Windows-x64.zip)，解压后双击 **TagMochi.exe**。当前发行文件未签名。如果拿到的是源码，可按[编译指南](docs/build.md)构建。桌面版需要 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
 2. 点 **试试离线示例**，切换设备，看看为什么同一版本有时会显示不同结果。练习不会联网或添加记录。
 3. 回到首页，保留 nginx:alpine，点 **添加并检测**。也可以粘贴自己的镜像名，或者粘贴简单的 docker pull 命令。程序只提取名称。
 

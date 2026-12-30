@@ -22,7 +22,7 @@ function inputPanel(compact = false) {
  <input id="startReq" type="text" value="${defaultPlatforms[0]}" aria-label="${t('platforms')}" hidden>
  <small>${t('tipBoth')}</small>
  <div class="error" id="quickError" role="alert"></div>
- <div class="row quickbuttons">${btn('fast', 'runSave', 'play', 'primary')}${compact ? btn('close', 'cancel') : btn('guide', 'readGuide', 'help', 'plain')}</div>
+ <div class="row quickbuttons">${btn('fast', 'runSave', 'play', 'primary')}${TagActions.btn('live', 'live')}${compact ? btn('close', 'cancel') : btn('guide', 'readGuide', 'help', 'plain')}</div>
  <small class="scope">${t('network')}</small></div>`
 }
 function home() {
@@ -82,6 +82,8 @@ const extraExamples = [
   null,
   null,
   '%LOCALAPPDATA%\\TagMochi',
+  null,
+  null,
 ]
 function topic(i, open = false) {
   return `<details class="topic" ${open ? 'open' : ''}><summary>${t('q' + i)}${ico('next')}</summary><p>${t('a' + i)}</p>${extraExamples[i] ? `<pre>${esc(extraExamples[i])}</pre>` : ''}</details>`
@@ -95,7 +97,7 @@ function helpPage() {
  <div class="block topics"><div class="between row"><h2>${t('topics')}</h2><label class="search">${ico('search')}<input id="findHelp" type="search" placeholder="${t('helpSearch')}" aria-label="${t('helpSearch')}"></label></div>
  <div class="shortcuts">${['add', 'nav:schedule', 'nav:history', 'nav:export'].map((a, i) => btn(a, ['bulk', 'schedule', 'history', 'export'][i], ['file', 'schedule', 'history', 'export'][i], 'plain tiny')).join('')}</div>
  ${extraExamples.map((_, i) => topic(i)).join('')}<p hidden id="noTopic">${t('noMatch')}</p></div>
- <p class="version">TagMochi 0.4.0 · ${t('scope')}</p>`,
+ <p class="version">TagMochi 0.5.0 · ${t('scope')}</p>`,
   )
 }
 function searchGuide(value) {
@@ -121,10 +123,7 @@ async function lesson(arch = 'arm64') {
   if (seq !== lessonId || !$('practice') || !$('modal').open) return
   const c = response.Example
   const item = (inv, key) =>
-    `<div class="snap"><small>${t(key)}</small><b>${esc(inv.Source.split(':')[1])}</b>${[
-      'amd64',
-      'arm64',
-    ]
+    `<div class="snap"><small>${t(key)}</small><b>${esc(inv.Source.split(':')[1])}</b>${['amd64', 'arm64']
       .map((a) => {
         const present = inv.Platforms.includes('linux/' + a)
         return `<div class="arch ${present ? 'found' : 'absent'} ${a === arch ? 'focusArch' : ''}">${ico(present ? 'tick' : 'close')} ${a.toUpperCase()}</div>`

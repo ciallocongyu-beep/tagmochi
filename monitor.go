@@ -248,12 +248,12 @@ func (m *Monitor) start() {
 }
 
 type Request struct {
-	Op, Language, Platform string
-	Projects               []Project
-	IDs                    []int
-	Schedule               Schedule
-	Run                    bool
-	Rev                    uint64
+	Op, Language, Platform, Image string
+	Projects                      []Project
+	IDs                           []int
+	Schedule                      Schedule
+	Run                           bool
+	Rev                           uint64
 }
 type Reply struct {
 	Example             *Result `json:",omitempty"`

@@ -489,5 +489,33 @@ Object.assign(words,{
   "登録済みです。プロジェクトの再生ボタンで再確認できます。",
   "이미 추가된 이미지입니다. 프로젝트에서 재생 버튼으로 다시 검사하세요.",
   "已新增過此映像檔。回到專案監控，點播放按鈕即可重新檢查。"
+ ],
+ "q9": [
+  "如何实时查询和选择兼容版本？",
+  "How do I check a tag and find alternatives?",
+  "リアルタイム検索と候補の選び方は？",
+  "실시간 조회와 호환 태그 추천은 어떻게 사용하나요?",
+  "如何即時查詢與選擇相容版本？"
+ ],
+ "a9": [
+  "点“实时查询”，输入公开镜像名并选目标平台，点“立即查询”。桌面版直连仓库，这次查询不会写入历史。候选最多三个，必须列出全部所需平台。若指定主版本或变体，候选会保留它。点击候选旁的按钮复查或复制名称。可选标签只是样本，切换前请另行确认应用版本和数据是否兼容。网页版在 Docker Hub 受限时会标明 Google 镜像缓存，数据可能滞后。",
+  "Choose Live lookup, enter a public image, set the target platform and choose Check now. Desktop looks up the registry directly and does not save this check. Up to three sampled alternatives list all requested platforms and preserve a specified major version and flavour. Recheck or copy a candidate before deciding. Check application and data migration requirements separately. The web version identifies cached Google mirror results when Docker Hub is unavailable.",
+  "「リアルタイム検索」で公開イメージと対象環境を指定し、「今すぐ確認」を押します。デスクトップ版はレジストリに直接接続し、履歴には保存しません。指定したメジャー版と種類を維持して必要な環境をすべて含む候補を最大3件表示します。再確認や名前のコピーができます。変更前にアプリとデータの互換性を確認してください。ウェブ版で Google のキャッシュを使用した場合は明記されます。",
+  "실시간 조회에서 공개 이미지와 대상 플랫폼을 입력하고 지금 조회를 누르세요. 데스크톱은 레지스트리에 직접 연결하며 기록을 남기지 않습니다. 표본 중 모든 플랫폼을 지원하고 지정한 주 버전과 변형이 같은 태그를 최대 3개 추천합니다. 후보를 다시 조회하거나 이름을 복사할 수 있습니다. 전환 전에 앱 및 데이터 호환성을 확인하세요. 웹에서 Google 미러 캐시 사용 시 출처가 표시됩니다.",
+  "點「即時查詢」，輸入公開映像檔名稱並選取目標平台，點「立即查詢」。桌面版直連登錄庫，這次查詢不寫入歷史。最多列出三個候選版本，皆須列出所有指定平台，並保留指定的主版本及變體。可重新查詢或複製候選名稱。切換前請確認應用程式和資料的相容性。網頁版在 Docker Hub 受限時會標示 Google 快取，資料可能延遲。"
+ ],
+ "q10": [
+  "如何导入 Docker Compose？",
+  "How do I import Docker Compose?",
+  "Docker Compose の読み込み方法は？",
+  "Docker Compose는 어떻게 가져오나요?",
+  "如何匯入 Docker Compose？"
+ ],
+ "a10": [
+  "点“导入 Compose”，选择 .yml 或 .yaml 文件。程序在本地读取 services 中的 image 和 platform，合并重复镜像，使用你选择的平台补全缺省项。不会执行配置、上传文件或读取 .env。变量有默认值时会标记，未解析的服务、仅构建的服务和不支持的仓库会跳过。核对勾选项后点“添加并检测”。单文件限 2 MiB、1,000 个服务，桌面现有项目将跳过。网页只临时查询，每批最多 30 个镜像。",
+  "Choose Import Compose and select a .yml or .yaml file. TagMochi reads service images and platforms locally, merges duplicates and uses your fallback platform when none is specified. It never executes the configuration, uploads the file or reads .env. Review marked variable defaults. Unresolved variables, build-only services and unsupported registries are skipped. Confirm with Add and check. Each file is limited to 2 MiB and 1,000 services. Desktop skips existing projects. Radar checks up to 30 selected images at a time without saving them.",
+  "「Compose を読み込む」で .yml または .yaml を選びます。端末内でサービスの image と platform を読み、重複をまとめます。環境が未指定の場合は選択した値を使います。実行やアップロード、.env の読み込みはありません。変数の既定値を確認してください。未解決の変数、ビルドのみ、未対応のレジストリはスキップします。選択後に「追加して確認」を押します。上限は 2 MiB、1,000 サービスです。既存の項目はスキップし、ウェブ版は一度に30件まで確認できます。",
+  "Compose 가져오기에서 .yml 또는 .yaml 파일을 선택하세요. 기기에서 서비스의 image와 platform을 읽고 중복을 합치며 플랫폼이 없으면 선택한 기본값을 씁니다. 설정을 실행하거나 파일을 업로드하거나 .env를 읽지 않습니다. 변수 기본값을 확인하세요. 미확인 변수, 빌드 전용 서비스, 지원하지 않는 레지스트리는 건너뜁니다. 선택 후 추가하고 확인을 누르세요. 파일당 2 MiB, 서비스 1,000개까지입니다. 기존 프로젝트는 건너뛰며 웹은 한 번에 30개까지 조회합니다.",
+  "點「匯入 Compose」並選取 .yml 或 .yaml 檔案。程式在本機讀取服務的 image 與 platform，合併重複項目，未指定平台時採用所選的預設值。不執行設定、不上傳檔案，也不讀取 .env。請確認標記的變數預設值。略過未解析的變數、僅建置服務及不支援的登錄庫。勾選後點「新增並檢查」。單一檔案上限為 2 MiB、1,000 個服務，略過既有專案。網頁版每批最多查詢 30 個映像檔。"
  ]
 });

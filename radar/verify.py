@@ -16,7 +16,7 @@ def check(condition, message):
 
 
 def verify(folder):
-    for name in ('index.html', 'radar.js', 'radar.css', 'i18n.js', 'mark.svg', 'station.svg', 'social.png'):
+    for name in ('index.html', 'radar.js', 'radar.css', 'i18n.js', 'mark.svg', 'station.svg', 'social.png', 'images.js', 'yaml.min.js', 'features.js', 'features.css'):
         check((folder / name).stat().st_size > 0, name)
     for name in ('mark.svg', 'station.svg'):
         ET.parse(folder / name)
@@ -38,6 +38,8 @@ def verify(folder):
     rows = data['items']
     check([r['ref'] for r in rows] == [r[0] for r in targets()], 'Watch list mismatch')
     check(len({r['id'] for r in rows}) == len(rows), 'Duplicate badge ID')
+    all_refs = [i['ref'] for r in rows for i in [r.get('image'), *r['tags']] if i]
+    check(len(set(all_refs)) == len(all_refs), 'Duplicate image in search index')
     failed, differences = [], []
     for row in rows:
         ref = row['ref']

@@ -76,23 +76,7 @@ function toast(message) {
 const tagPart = (ref) => ref.slice(ref.lastIndexOf(':') + 1)
 const baseName = (ref) => ref.slice(0, ref.lastIndexOf(':'))
 const tagsOf = (row) => [row.image, ...row.tags].filter(Boolean)
-function covers(have, need) {
-  let [h, hv] = have.split('@'),
-    [n, nv] = need.split('@')
-  const win = /^\d+\.\d+\.\d+\.\d+$/
-  if (
-    nv &&
-    hv !== nv &&
-    !(
-      h.startsWith('windows/') &&
-      win.test(hv) &&
-      win.test(nv) &&
-      hv.split('.').slice(0, 3).join('.') === nv.split('.').slice(0, 3).join('.')
-    )
-  )
-    return false
-  return h === n || h.startsWith(n + '/') || (h === 'linux/arm64' && n === 'linux/arm64/v8')
-}
+const covers = Mochi.covers
 const has = (img, p) => img?.platforms.some((h) => covers(h, p))
 const difference = (a, b) => a.platforms.filter((p) => !has(b, p))
 function changes(row, cutoff) {
@@ -121,6 +105,8 @@ function translate() {
   $('github').innerHTML = 'GitHub' + icon('arrow')
   $('title').textContent = t('title')
   $('summary').textContent = t('headline')
+  $('tmLive').innerHTML = TagActions.btn('live', 'live')
+  $('tmCompose').innerHTML = TagActions.btn('compose', 'compose')
   $('lens').innerHTML = icon('search')
   $('query').placeholder = t('search')
   $('query').setAttribute('aria-label', t('search'))
@@ -212,13 +198,15 @@ function render() {
   const first = rows.every((r) => r.history.length <= 1)
   $('week').hidden = tab !== 'week'
   $('week').textContent = t(first ? 'first' : 'weeklyNote')
-  const q = $('query').value.trim().toLowerCase(),
+  const query = Mochi.clean($('query').value),
+    q = query.toLowerCase(),
     platform = $('platform').value,
     support = $('support').value
   filtered = []
   for (const row of sets[tab]) {
-    const alt = !row.ref.toLowerCase().includes(q)
-    const img = alt ? row.tags.find((i) => i.ref.toLowerCase().includes(q)) : row.image
+    const img = Mochi.select(row, query)
+    if (!img && query.includes(':') && row.ref !== query) continue
+    const alt = img ? img !== row.image : !row.ref.toLowerCase().includes(q)
     if (alt && (!img || tab === 'diff' || tab === 'week')) continue
     if (support === 'unknown' && (alt || row.status !== 'unknown')) continue
     if (platform && support !== 'unknown' && (!img || has(img, platform) !== (support !== 'miss'))) continue
@@ -230,6 +218,8 @@ function render() {
       [item.row.ref, baseName(item.row.ref), item.img?.ref].some((v) => v?.toLowerCase() === q)
     filtered.sort((a, b) => Number(exact(b)) - Number(exact(a)))
   }
+  if (query.includes(':') && filtered.some((x) => x.row.ref === query))
+    filtered = filtered.filter((x) => x.row.ref === query)
   if (order === 'name') filtered.sort((a, b) => a.row.ref.localeCompare(b.row.ref))
   if (order === 'most')
     filtered.sort((a, b) => (b.img?.platforms.length || 0) - (a.img?.platforms.length || 0))
@@ -247,7 +237,7 @@ function render() {
   if (!count) {
     const hint = tab === 'starred' && !saved.size ? 'emptyStars' : tab === 'week' ? 'noChanges' : 'hint'
     $('results').innerHTML =
-      `<div class="empty">${icon('search')}<strong>${t('empty')}</strong><p>${t(hint)}</p><button class="outline" data-do="clear">${t('clear')}</button></div>`
+      `<div class="empty">${icon('search')}<strong>${t('empty')}</strong><p>${q ? TagActions.tr('moreLookup') : t(hint)}</p>${q ? TagActions.btn('live', 'live', 'tm-main') : ''}<button class="outline" data-do="clear">${t('clear')}</button></div>`
     return
   }
   $('results').innerHTML =
@@ -334,8 +324,13 @@ function drawDetail() {
     const otherTitle =
       d.kind === 'daily' ? t('earlier') + ' · ' + d.other?.day : t(d.kind) + ' · ' + d.compare
     const choices = [option('', t('none'))]
-    if (d.other) choices.push(option(':previous', otherTitle))
-    choices.push(...list.filter((i) => i !== active).map((i) => option(i.ref, i.ref)))
+    if ((d.other && active.ref !== d.other.ref) || d.other?.day)
+      choices.push(option(':previous', otherTitle))
+    choices.push(
+      ...list
+        .filter((i) => i !== active && (!d.other || d.other.day || i.ref !== d.other.ref))
+        .map((i) => option(i.ref, i.ref)),
+    )
     html += `<div class="selects"><label>${t('inspect')}<select id="currentTag">${list.map((i) => option(i.ref, tagPart(i.ref))).join('')}</select></label>
      <label>${t('other')}<select id="compareTag">${choices.join('')}</select></label></div>`
     if (against) {
@@ -347,6 +342,7 @@ function drawDetail() {
       if (!added.length && !lost.length) html += `<div class="extra">${t('same')}</div>`
       html += '</div>'
     }
+    html += TagActions.snapshot(active, $('platform').value || d.lost?.[0] || 'linux/arm64')
     html += details(active)
     if (against) html += details(against)
   }
@@ -441,6 +437,7 @@ document.addEventListener('keydown', (e) => {
   if (
     e.key === '/' &&
     !$('drawer').open &&
+    !$('tmDialog').open &&
     !['INPUT', 'SELECT'].includes(e.target.tagName) &&
     !e.ctrlKey &&
     !e.metaKey
@@ -538,6 +535,49 @@ async function start() {
       params.get('vs'),
     )
 }
+// Include fixed comparisons in the candidate pool, never treat an old day as a new tag.
+function tagPool(ref) {
+  const name = Mochi.parse(ref)?.short
+  if (!name) return []
+  return rows
+    .filter((r) => baseName(r.ref) === name || (r.compare && baseName(r.compare) === name))
+    .flatMap((r) => [...tagsOf(r), r.other?.day ? null : r.other])
+    .filter((img) => img && baseName(img.ref) === name)
+}
+TagActions.init({
+  locale: () => languages[lang],
+  query: () => $('query').value,
+  platform: () => $('platform').value,
+  catalog: tagPool,
+  snapshot: (ref) => {
+    const tags = tagPool(ref)
+    const image = tags.find((i) => i.ref === ref)
+    if (image) return { image, tags, snapshot: true, updated: db.updated }
+  },
+  lookup: async (ref, signal) => {
+    const url = new URL('https://tagmochi-lookup.bravebench16.chatgpt.site/v1/lookup')
+    url.searchParams.set('image', ref)
+    const timer = AbortSignal.timeout(22000)
+    const res = await fetch(url, {
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer',
+      signal: AbortSignal.any ? AbortSignal.any([timer, signal]) : signal,
+    })
+    const data = await res.json()
+    if (!res.ok && !data.error) throw Error('unavailable')
+    return data
+  },
+})
+$('query').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.isComposing && $('query').value.trim()) {
+    e.preventDefault()
+    const exact = filtered.find(({ img }) => img?.ref === Mochi.clean($('query').value))
+    if (exact) openDetail(exact.row, exact.img.ref)
+    else TagActions.openLookup($('query').value)
+  }
+})
+
 start().catch((err) => {
   console.error(err)
   showFailure()

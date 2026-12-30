@@ -51,8 +51,7 @@ const paths = {
   pause: 'M8 5v14m8-14v14',
   file: 'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4',
 }
-const ico = (n) =>
-  `<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]}"/></svg>`
+const ico = (n) => `<svg class="svg" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]}"/></svg>`
 const btn = (a, k, ic = '', cl = '', dis = false) =>
   `<button data-act="${a}" class="${cl}" title="${t(k)}" aria-label="${t(k)}" ${dis ? 'disabled' : ''}>${ic ? ico(ic) : ''}${cl.includes('icon') ? '' : t(k)}</button>`
 const op = (value, name, curr) =>
@@ -140,7 +139,7 @@ function build() {
   document.title = 'TagMochi · ' + t(view)
   html(
     'side',
-    `<div class="brand"><img src="mark.svg" alt="">TagMochi<sup>0.4</sup></div><nav>${['projects', 'schedule', 'history', 'export', 'help'].map((k) => btn('nav:' + k, k, k, k === view ? 'active' : '')).join('')}</nav><div class="spacer"></div><div class="service" id="service" data-act="nav:schedule"></div><div class="lang">${ico('lang')}<select aria-label="${t('language')}" id="locale">${Object.entries(
+    `<div class="brand"><img src="mark.svg" alt="">TagMochi<sup>0.5</sup></div><nav>${['projects', 'schedule', 'history', 'export', 'help'].map((k) => btn('nav:' + k, k, k, k === view ? 'active' : '')).join('')}</nav><div class="spacer"></div><div class="service" id="service" data-act="nav:schedule"></div><div class="lang">${ico('lang')}<select aria-label="${t('language')}" id="locale">${Object.entries(
       locs,
     )
       .map(([id, value]) => op(id, value, lang))
@@ -149,7 +148,7 @@ function build() {
   service()
   html(
     'head',
-    `<div><h1>${t(view)}</h1><p>${t(view + 'Info')}</p></div><div class="actions">${view === 'projects' && cfg.Projects.length ? btn('allrun', 'allrun', 'play', '', !cfg.Projects.length) + btn('add', 'bulk', 'file') + btn('quick', 'one', 'plus', 'primary') : view === 'history' ? btn('nav:export', 'export', 'export', 'primary') : ''}</div>`,
+    `<div><h1>${t(view)}</h1><p>${t(view + 'Info')}</p></div><div class="actions">${view === 'projects' && cfg.Projects.length ? TagActions.btn('live', 'live') + TagActions.btn('compose', 'compose') + btn('allrun', 'allrun', 'play', '', !cfg.Projects.length) + btn('add', 'bulk', 'file') + btn('quick', 'one', 'plus', 'primary') : view === 'projects' ? TagActions.btn('compose', 'compose') : view === 'history' ? btn('nav:export', 'export', 'export', 'primary') : ''}</div>`,
   )
   if (view === 'help' || (view === 'projects' && !cfg.Projects.length)) {
     if (view === 'help') helpPage()
@@ -314,7 +313,7 @@ function addForm(p) {
     p ? 'edit' : 'add',
     p
       ? field('image', p.Image) + field('base', p.Base) + field('mirror', p.Mirror)
-      : `<div class="row">${btn('import', 'import', 'file', 'tiny')}${btn('demo', 'demo', 'box', 'tiny')}<input hidden type="file" id="importFile" accept=".txt,.csv,text/plain,text/csv"></div>
+      : `<div class="row">${btn('import', 'import', 'file', 'tiny')}${TagActions.btn('compose', 'compose')}${btn('demo', 'demo', 'box', 'tiny')}<input hidden type="file" id="importFile" accept=".txt,.csv,text/plain,text/csv"></div>
  <label class="group"><small>${t('paste')}</small><textarea spellcheck="false" id="inputImages" placeholder="nginx:alpine&#10;redis:alpine&#10;prom/pushgateway:v1.11.5,prom/pushgateway:v1.11.4"></textarea><small>${t('tip')}</small></label>`,
     '',
   )
@@ -373,6 +372,12 @@ function detail(i) {
     if (p.Base) h += info('base', p.Base)
     if (p.Mirror) h += info('mirror', p.Mirror)
   }
+  h += TagActions.btn(
+    'more',
+    'preview',
+    '',
+    'data-image="' + esc(p.Image) + '" data-needs="' + esc(p.Required) + '"',
+  )
   h += `<p style="margin-top:14px">${t('scope')}</p>`
   dialog(
     'details',
@@ -420,8 +425,7 @@ function exportData(rows, type) {
       2,
     )
   if (type === 'csv') {
-    const cell = (v) =>
-      '"' + (/^[\s]*[=+\-@]/.test(v) ? "'" : '') + String(v).replaceAll('"', '""') + '"'
+    const cell = (v) => '"' + (/^[\s]*[=+\-@]/.test(v) ? "'" : '') + String(v).replaceAll('"', '""') + '"'
     return '\uFEFF' + [headers, ...values].map((r) => r.map(cell).join(',')).join('\r\n')
   }
   const columns = [0, 1, 2, 3, 5, 8]
@@ -500,8 +504,7 @@ async function commit() {
     for (const [i, line] of lines.entries()) {
       const arr = line.split(',').map((x) => x.trim().replace(/^"(.*)"$/, '$1'))
       if (arr.length > 3) throw Error(t('badRef') + ' · ' + (i + 1))
-      if (i === 0 && /^image$/i.test(arr[0]) && arr.length > 1 && /^base(line)?$/i.test(arr[1]))
-        continue
+      if (i === 0 && /^image$/i.test(arr[0]) && arr.length > 1 && /^base(line)?$/i.test(arr[1])) continue
       const [raw, Base = '', Mirror = ''] = arr
       const Image = normalizeName(raw)
       items.push({ Image, Base, Mirror, Required: req })
@@ -605,9 +608,7 @@ async function act(a, el) {
   if ($('modal').open) $('modal').close()
   selected.clear()
   await sync()
-  toast(
-    ['pause', 'resume'].includes(k) ? t('saved') : s.Count ? t('running') + ' · ' + s.Count : t('busy'),
-  )
+  toast(['pause', 'resume'].includes(k) ? t('saved') : s.Count ? t('running') + ' · ' + s.Count : t('busy'))
 }
 document.addEventListener('click', async (e) => {
   if (e.target.type === 'checkbox' || e.target.type === 'radio') return
@@ -676,5 +677,22 @@ document.addEventListener('change', async (e) => {
     error(x.message)
   }
 })
+TagActions.init({
+  locale: () => lang,
+  platform: () => $('startReq')?.value || $('field_platforms')?.value || 'linux/amd64,linux/arm64',
+  query: () => $('startRef')?.value || '',
+  lookup: (ref) => api('lookup', { Image: ref }),
+  add: async (items) => {
+    const s = await api('add', { Projects: items, Run: true })
+    if ($('modal').open) $('modal').close()
+    filter = clearFilter()
+    selected.clear()
+    page = 0
+    view = 'projects'
+    await sync(true)
+    toast(`${t('added')} ${s.Count} · ${t('skipped')} ${s.Skipped}`)
+  },
+})
+
 sync(true)
 setInterval(() => sync(), 1500)

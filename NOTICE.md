@@ -9,4 +9,6 @@ The MIT license in LICENSE covers the project's original code, artwork and docum
 - [golang.org/x/sys](https://pkg.go.dev/golang.org/x/sys) — [license](licenses/golang.org-x-sys-LICENSE.txt) and [patent notice](licenses/golang.org-x-sys-PATENTS.txt).
 - [godbus/dbus](https://github.com/godbus/dbus) — [license](licenses/github.com-godbus-dbus-v5-LICENSE.txt).
 
+- [yaml 2.9.1](https://github.com/eemeli/yaml) · [ISC license](licenses/yaml-ISC.txt). The desktop app and Radar bundle the browser parser for local Compose files.
+
 The fixtures contain public registry metadata. Sources, observation dates and referenced digests are listed in testdata/sources.json in the source distribution. Image names belong to their respective projects. No container layers are bundled. Use of the names does not imply endorsement.

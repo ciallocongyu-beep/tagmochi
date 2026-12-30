@@ -87,11 +87,14 @@ def parse_tags(exe, ref, records):
     name, tracked = ref.rsplit(':', 1)
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / 'tag.json'
-        for rec in records:
+        # Keep the exact monitored tag and common moving aliases in the sample.
+        priority = (tracked, 'alpine', 'stable', 'slim', 'bookworm', 'trixie')
+        for rec in sorted(records, key=lambda r: r.get('name') not in priority):
             tag = rec.get('name', '')
-            if tag != tracked and not VERSION.fullmatch(tag):
+            if tag != tracked and tag not in ('alpine', 'slim', 'bookworm', 'trixie', 'stable') and not (
+                    VERSION.fullmatch(tag) or re.fullmatch(r'v?[0-9]{1,3}(?:[.][0-9]{1,3})?(?:-alpine)?', tag)):
                 continue
-            if len(tags) >= 10:
+            if len(tags) >= 26:
                 break
             if not any(r['ref'] == name + ':' + tag for r in tags):
                 write(path, rec)
@@ -121,6 +124,13 @@ def read_one(args, row):
         else:
             data['image'] = dict(ref=ref, **cli(args.cli, ref))
             data['other'] = dict(ref=data['compare'], **cli(args.cli, data['compare']))
+            repository = ref.rsplit(':', 1)[0]
+            if not repository.startswith(('quay.io/', 'ghcr.io/')):
+                try:
+                    sample = parse_tags(args.cli, ref, hub_tags(repository, args.cache))
+                    data['tags'] = [t for t in sample if t['ref'] != ref]
+                except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired):
+                    pass  # Candidate tags do not affect the fixed comparison.
     except (ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as err:
         print('Unverified:', ref, type(err).__name__, flush=True)
         data['unknown'] = True
@@ -187,6 +197,19 @@ def merge(rows, previous, stamp):
     return items
 
 
+def distinct_samples(rows):
+    # A fixed comparison may reference a version also sampled by a rolling tag.
+    # Keep the explicit observation as the single canonical search result.
+    seen = {row['ref'] for row in rows if row.get('image')}
+    for row in rows:
+        unique = []
+        for sample in row['tags']:
+            if sample['ref'] not in seen:
+                seen.add(sample['ref'])
+                unique.append(sample)
+        row['tags'] = unique
+
+
 def badge(row, folder):
     status = row['status']
     color = {'ok': '#007b69', 'unknown': '#627687', 'diff': '#b34222'}[status]
@@ -227,6 +250,7 @@ def main():
             if not args.cache or not (args.cache / (key + '.json')).exists():
                 time.sleep(.72)
     rows = [j.result() for j in jobs]
+    distinct_samples(rows)
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     state = merge(rows, previous, stamp)
     count = sum(r['status'] != 'unknown' for r in rows)
@@ -234,7 +258,9 @@ def main():
     if count < .8 * len(rows):
         raise SystemExit('Below 80% minimum coverage. Keep the previous deployment.')
     shutil.copytree(HERE / 'web', args.out, dirs_exist_ok=True)
-    shutil.copyfile(ROOT / 'ui/mark.svg', args.out / 'mark.svg')
+    for asset in ('mark.svg', 'images.js', 'yaml.min.js','features.js','features.css'):
+        shutil.copyfile(ROOT / 'ui' / asset, args.out / asset)
+    shutil.copyfile(ROOT / 'licenses/yaml-ISC.txt', args.out / 'yaml-ISC.txt')
     badges = args.out / 'badges'
     badges.mkdir()
     for row in rows:
