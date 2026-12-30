@@ -1,0 +1,41 @@
+# Manual run only. Save as .github/workflows/tagmochi-trial.yml on the default branch.
+name: Try TagMochi on a public image
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Public image with tag
+        required: true
+        default: nginx:alpine
+      platforms:
+        description: Required platforms
+        required: true
+        default: linux/amd64,linux/arm64
+      baseline:
+        description: Optional previous public image
+        required: false
+        default: ''
+      mirror:
+        description: Optional second registry reference
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 'stable'
+          cache: false
+      - name: Compare advertised platforms
+        uses: ciallocongyu-beep/tagmochi@787633dd0d5d11f7ff2cc198d3bcd265469c9c69 # v0.4.0
+        with:
+          image: ${{ inputs.image }}
+          platforms: ${{ inputs.platforms }}
+          baseline: ${{ inputs.baseline }}
+          mirror: ${{ inputs.mirror }}
+          attempts: '2'
+          interval: 10s

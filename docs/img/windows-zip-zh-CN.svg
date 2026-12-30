@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="46" viewBox="0 0 208 46" role="img" aria-label="下载 Windows 版">
+  <rect width="206" height="44" x="1" y="1" rx="10" fill="#143b48" stroke="#326171"/>
+  <g transform="translate(18 11)" fill="none" stroke="#a6e9f3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2v13m-6-5 6 6 6-6M3 15v6h18v-6"/>
+  </g>
+  <text fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="122" y="29">下载 Windows 版</text>
+</svg>

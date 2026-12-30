@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="208" height="46" viewBox="0 0 208 46" role="img" aria-label="打开在线雷达">
+  <rect width="206" height="44" x="1" y="1" rx="10" fill="#06735f" stroke="#13917c"/>
+  <g transform="translate(27 11)" fill="none" stroke="#adf7d7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/><path d="M12 12 19 5M12 6a6 6 0 1 0 6 6"/><circle cx="12" cy="12" r="1.2" fill="#adf7d7"/>
+  </g>
+  <text fill="#fff" font-family="Segoe UI,Helvetica,Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="16" font-weight="600" text-anchor="middle" x="118" y="29">打开在线雷达</text>
+</svg>
