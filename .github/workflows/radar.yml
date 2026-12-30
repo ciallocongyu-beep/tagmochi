@@ -1,0 +1,82 @@
+name: TagMochi Radar
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'radar/**'
+      - 'check.go'
+      - 'source.go'
+      - 'ui/mark.svg'
+      - '.github/workflows/radar.yml'
+
+permissions: {}
+concurrency:
+  group: tagmochi-pages
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'ciallocongyu-beep/tagmochi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Test the scanner and build TagMochi
+        run: |
+          node --check radar/web/radar.js
+          node --check radar/web/i18n.js
+          python3 -m unittest discover -s radar/tests -v
+          go test ./...
+          go build -trimpath -o "$RUNNER_TEMP/tagmochi" .
+      - name: Read the previous snapshot if the data branch exists
+        run: |
+          remote=$(git ls-remote --heads origin refs/heads/radar-data)
+          if [ -n "$remote" ]; then
+            git fetch --no-tags origin refs/heads/radar-data
+            git rev-parse FETCH_HEAD > "$RUNNER_TEMP/previous"
+            git show FETCH_HEAD:history.json > "$RUNNER_TEMP/history.json"
+          fi
+      - name: Refresh public metadata and render the site
+        run: |
+          python3 -u radar/build.py --cli "$RUNNER_TEMP/tagmochi" --history "$RUNNER_TEMP/history.json" --out "$RUNNER_TEMP/site"
+          python3 radar/verify.py "$RUNNER_TEMP/site" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+      - name: Save only the rolling observations on radar-data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w "$RUNNER_TEMP/history.json")
+          tree=$(printf "100644 blob %s\thistory.json\n" "$blob" | git mktree)
+          parents=()
+          if [ -s "$RUNNER_TEMP/previous" ]; then
+            prior=$(cat "$RUNNER_TEMP/previous")
+            if [ "$tree" = "$(git rev-parse "$prior^{tree}")" ]; then exit 0; fi
+            parents=(-p "$prior")
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Update Radar coverage for $(date -u +%F)")
+          git push origin "$commit:refs/heads/radar-data"
+  deploy:
+    needs: scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

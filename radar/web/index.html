@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#10343f" />
+    <meta
+      name="description"
+      content="Search Docker images by architecture. Check AMD64, ARM64, ARMv7 and RISC-V support, compare tags and follow daily platform changes."
+    />
+    <meta property="og:title" content="TagMochi Radar · Container image platforms" />
+    <meta
+      property="og:description"
+      content="Check whether a public container image lists the platform you need. Updated daily with TagMochi."
+    />
+    <meta property="og:image" content="https://ciallocongyu-beep.github.io/tagmochi/social.png" />
+    <title>TagMochi Radar</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="radar.css" />
+    <script src="i18n.js" defer></script>
+    <script src="radar.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="./"
+          ><img src="mark.svg" width="39" height="39" alt="" /><strong>TagMochi</strong
+          ><span>Radar</span></a
+        >
+        <nav>
+          <button data-do="about" class="naked" id="guide"></button>
+          <a
+            class="naked"
+            id="github"
+            href="https://github.com/ciallocongyu-beep/tagmochi"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+          <label class="language"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3q-8 9 0 18 8-9 0-18" /></svg
+            ><select id="language" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="zh-TW">繁體中文</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+            </select></label
+          >
+          <a
+            id="download"
+            class="primary"
+            href="https://github.com/ciallocongyu-beep/tagmochi/releases/latest"
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap mast">
+          <div class="copy">
+            <h1 id="title">TagMochi Radar</h1>
+            <div id="summary">Checking the latest snapshot…</div>
+            <div class="search">
+              <span id="lens"></span
+              ><input
+                type="search"
+                id="query"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search"
+              /><kbd>/</kbd>
+            </div>
+            <div id="shortcuts"></div>
+          </div>
+          <img class="art" src="station.svg" alt="" width="524" height="288" />
+        </div>
+      </section>
+      <div class="wrap desk">
+        <div id="notice" role="status" hidden></div>
+        <div class="strip">
+          <div id="tabs"></div>
+          <span id="stamp"></span>
+        </div>
+        <div id="week" hidden></div>
+        <div class="board">
+          <div class="bar">
+            <div class="filters">
+              <select id="platform" aria-label="Platform"></select
+              ><select id="support" aria-label="Support"></select
+              ><select id="order" aria-label="Sort"></select>
+            </div>
+            <div class="actions">
+              <span id="total" role="status" aria-live="polite"></span
+              ><button class="outline" id="save" data-do="csv"></button>
+            </div>
+          </div>
+          <div id="results"></div>
+          <div id="pagination"></div>
+        </div>
+        <div class="caption" id="caption"></div>
+      </div>
+    </main>
+    <footer><div class="wrap" id="links"></div></footer>
+    <dialog id="drawer" aria-labelledby="panelTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <noscript>This page requires JavaScript. <a href="data.json">Download data.json</a></noscript>
+  </body>
+</html>

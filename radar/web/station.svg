@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 288" fill="none">
+<style>
+ @media (prefers-reduced-motion: no-preference) {
+   #sweep { transform-origin:275px 169px; animation:scan 6s ease-in-out infinite alternate }
+   @keyframes scan { from { transform:rotate(-6deg) } to { transform:rotate(26deg) } }
+ }
+</style>
+<defs>
+ <radialGradient id="sea"><stop stop-color="#277775" stop-opacity=".54"/><stop offset="1" stop-color="#277775" stop-opacity="0"/></radialGradient>
+ <linearGradient id="arm" x1="0" x2="1" y2=".4"><stop stop-color="#47f5be" stop-opacity="0"/><stop offset="1" stop-color="#49e5af" stop-opacity=".58"/></linearGradient>
+ <linearGradient id="mochi" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#fff0cc"/></linearGradient>
+ <linearGradient id="hull" x1="0" x2="0.5" y2="1"><stop stop-color="#368593"/><stop offset="1" stop-color="#16424f"/></linearGradient>
+ <g id="box"><rect height="41" width="81" rx="5" fill="currentColor" stroke="#122f3b" stroke-width="3"/><path d="M7 5h66" stroke="#fff" stroke-opacity=".32" stroke-width="3"/><path d="M11 10v21m10-21v21m10-21v21m10-21v21m10-21v21m10-21v21m10-21v21" stroke="#104556" stroke-opacity=".34" stroke-width="4"/></g>
+ <g id="star"><path d="m0-9 2 7 6 2-6 2-2 7-2-7-6-2 6-2z" fill="#ffcc66"/></g>
+ <g id="ping"><circle r="9" stroke="#6be4b6" stroke-opacity=".48"/><circle r="3.5" fill="#a1ffe2"/></g>
+</defs>
+<ellipse cx="272" cy="143" rx="250" ry="143" fill="url(#sea)"/>
+<g stroke="#6bcbb8" stroke-width="1.2" opacity=".29">
+ <circle cx="275" cy="169" r="147"/><circle cx="275" cy="169" r="112"/><circle cx="275" cy="169" r="77"/><circle cx="275" cy="169" r="42"/>
+ <path d="M275 6v270M110 169h330M157 51l220 220M393 51 173 271" stroke-dasharray="4 5"/>
+</g>
+<g id="sweep"><path d="M275 169 310 26a147 147 0 0 1 100 84z" fill="url(#arm)"/>
+<path d="m275 169 135-59" stroke="#88ffd3" stroke-width="2.2">
+</path></g>
+<use href="#ping" x="357" y="97"/><use href="#ping" x="209" y="71"/><use href="#ping" x="395" y="147"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 246H510m-465 9h81m-33 12h113m72 4h107m45-10h58" stroke="#48838a" stroke-width="2"/>
+<path d="M70 235H27m74-10H65m400 7h32M431 266h-29M249 267h-24" stroke="#67c3b1" stroke-width="2.7"/>
+<g stroke="#122f3b" stroke-width="3.5">
+ <path d="M103 201v-61h34v51m-22-55V96m0 21 18-9-18-10" fill="#ffbf53"/>
+ <rect x="89" y="127" width="68" height="30" rx="5" fill="#edeee0"/><rect x="84" y="122" width="78" height="9" rx="4" fill="#3f9292"/>
+ <path d="M99 140h9m10 0h9m10 0h9" stroke-width="6"/>
+ <path d="M370 186v-12h49v19m-33-18v-13" stroke="#72baba"/>
+ <path d="M72 192h282l12-10h93l-38 49-18 15H121q-22 0-31-18Z" fill="url(#hull)"/>
+ <path d="M87 222h340l-21 24H117q-20 0-30-24z" fill="#ec9566"/>
+ <path d="M74 195h284l11-9h81" stroke="#92d6c6" stroke-width="6"/>
+ <path d="M121 210h55m17 0h16" stroke="#86c0c1" stroke-width="5"/>
+ <circle cx="392" cy="205" r="7" fill="#d2f3e8"/><circle cx="370" cy="205" r="7" fill="#d2f3e8"/>
+</g>
+<use href="#box" x="143" y="149" color="#56ccae"/><use href="#box" x="226" y="149" color="#ffbd5a"/><use href="#box" x="309" y="149" color="#5cb7ac"/>
+<g stroke="#133b44" stroke-width="4">
+ <path d="M173 130c6-38 30-65 77-65 43 0 73 25 78 66 3 21-30 24-77 24-49 0-81-4-78-25Z" fill="#90cdbb"/>
+ <path d="M175 126c7-37 33-59 75-59 39 0 68 22 75 58-9 20-34 20-78 20-43 0-64-2-72-19" fill="url(#mochi)" stroke="none"/>
+ <path d="M212 146c2 21-30 22-26-2m110 2c1 20 28 19 26-3" fill="#fff4d6"/>
+ <path d="m241 75 27-26 28-2 2 27-27 27z" fill="#ffcc67"/>
+ <circle cx="286" cy="59" r="4" fill="#163946"/>
+ <path d="M288 57c14-16 28-5 18 5"/>
+ <path d="m258 75 10 10 13-18" stroke-width="3.6"/>
+ <path d="M214 112v7m52-7v7" stroke-width="10"/>
+ <path d="M232 122q7 11 15 0"/>
+ <path d="M196 126h9m70 0h9" stroke="#f49d84" stroke-width="7"/>
+</g>
+<path d="M58 247q13-8 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0" stroke="#83e6d2" stroke-width="4"/>
+<path d="M175 257h90m20 0h39m9 0h57" stroke="#2e777b" stroke-width="3"/>
+<use href="#star" x="69" y="89"/><use href="#star" x="165" y="47"/><use href="#star" x="440" y="83"/>
+<path d="M150 77v9m-5-4h10m296 45h9m-4-4v9M84 172h-9m5-5v9" stroke="#64ccaf" stroke-width="2.4"/>
+</g></svg>
