@@ -1,0 +1,61 @@
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1363,
+         "digest": "sha256:70aacee2b49a953bebec85d1043e45df17ead13a1d9e080d5cda735fe333c396",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1363,
+         "digest": "sha256:d3f180d4c7b82e59a88dca56b1865d45f1dabee91819c64aab01ab9eaa1d04e2",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1363,
+         "digest": "sha256:3a343560091ab2f80832b0852a8bd33169d38975d4229072167739f3160103c2",
+         "platform": {
+            "architecture": "arm",
+            "os": "linux",
+            "variant": "v7"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1364,
+         "digest": "sha256:529307ac8e84b9966f8656abb61dc1f8ba27439da94c1d947cff9c738136d0c6",
+         "platform": {
+            "architecture": "ppc64le",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1363,
+         "digest": "sha256:19e4c5b6ec6c731916b090392e895bae51da2e142bb60c2df0ebd5cded2895f0",
+         "platform": {
+            "architecture": "riscv64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 1364,
+         "digest": "sha256:cedd4e04df06538208c0ead61340cd83822e97b81e37e5e4835dabf308f91097",
+         "platform": {
+            "architecture": "s390x",
+            "os": "linux"
+         }
+      }
+   ]
+}

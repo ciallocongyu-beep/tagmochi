@@ -1,0 +1,11 @@
+*.go text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+testdata/*.json -text
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.png binary
+*.ico binary
+*.gz binary

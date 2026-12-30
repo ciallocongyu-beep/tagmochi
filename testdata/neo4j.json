@@ -1,0 +1,36 @@
+{
+  "digest": "sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88",
+  "name": "5.26.34",
+  "media_type": "application/vnd.oci.image.index.v1+json",
+  "last_updated": "2026-12-02T07:44:53.948Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:4285d349226550b34f8d77b59e216bd76ec3069a190b094ca7fdf00d7522856f"
+    },
+    {
+      "architecture": "arm64",
+      "variant": "v8",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:a7f4a477fdf946f2691a1ebabc23213f7fcb539303d57a5dc0a89f4049073ce6"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:99355530d3e3318519a237a9f78642c7992965278e008567809e95ba83195ce6"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:d00a1faa6305a54899663f8bae224870f9e85197db8ec4beda0ea6e548baf532"
+    }
+  ]
+}

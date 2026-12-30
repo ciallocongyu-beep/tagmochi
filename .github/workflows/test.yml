@@ -1,0 +1,45 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 'stable'
+          cache: false
+      - run: go mod download
+      - run: go mod verify
+      - run: go vet ./...
+      - run: go test -count=1 -cover ./...
+      - run: go run . --demo
+      - name: Recheck public snapshots
+        env:
+          TAGMOCHI_SURVEY_OUT: ${{ runner.temp }}/survey.jsonl
+        run: go test -run TestPublicSurvey -count=1 -v
+      - name: Test Windows packaging
+        if: runner.os == 'Windows'
+        run: python scripts/release.py
+      - name: Check multilingual help and UI
+        if: runner.os == 'Linux'
+        run: |
+          python3 scripts/guides.py --check
+          go build -o "$RUNNER_TEMP/tagmochi" .
+          python3 -m venv "$RUNNER_TEMP/ui"
+          source "$RUNNER_TEMP/ui/bin/activate"
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python scripts/ui_smoke.py "$RUNNER_TEMP/tagmochi"

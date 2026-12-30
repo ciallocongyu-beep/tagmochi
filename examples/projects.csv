@@ -1,0 +1,6 @@
+image,base,mirror
+nginx:alpine,,
+redis:alpine,,
+prom/pushgateway:v1.11.5,,quay.io/prometheus/pushgateway:v1.11.5
+seafileltd/sdoc-server:2.0.10,seafileltd/sdoc-server:2.0.9,
+redmine:7.0.4-trixie,redmine:7.0-trixie,

@@ -1,0 +1,22 @@
+{
+  "digest": "sha256:5b1bf5a8bfdb8bc5db957e7faee2220111fd6eff00795eaaf172e2f80bb999a5",
+  "name": "2.0.9",
+  "media_type": "application/vnd.docker.distribution.manifest.list.v2+json",
+  "last_updated": "2025-11-28T03:00:30.385486Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:bd3fd16e0a9a72e673b1b6f482e9a084155aff9023de03f5ed98a51ad1ffe1cb"
+    },
+    {
+      "architecture": "arm64",
+      "variant": "v8",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:d82cfb988c1d4b5b2e3c89734b1d2d78a9b4e21b281462f66f9f3d86318160fc"
+    }
+  ]
+}

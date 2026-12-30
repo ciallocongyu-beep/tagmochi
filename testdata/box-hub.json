@@ -1,0 +1,15 @@
+{
+  "digest": "sha256:9ac6727659c4e66116d8cdbdf95ff9829b06bcdb11db6115f7c8d184f48c3a24",
+  "name": "2.7.0",
+  "media_type": "application/vnd.oci.image.index.v1+json",
+  "last_updated": "2026-09-07T09:01:53.910572Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:06ef286068cf9523e22224af7e22dde3ea86db833b5043b0b6edd5a10a429c70"
+    }
+  ]
+}

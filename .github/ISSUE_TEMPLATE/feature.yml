@@ -1,0 +1,27 @@
+name: Feature or translation request
+description: Suggest a feature, usability improvement or language correction.
+title: "[Idea] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - First run or help
+        - Desktop
+        - CLI or GitHub Actions
+        - Language and wording
+        - Registry support
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: For translations include the language and current text.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior or replacement text

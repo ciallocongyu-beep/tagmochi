@@ -1,0 +1,92 @@
+{
+  "digest": "sha256:a9890c898f379c1905ee5b28342f6b408dc863f08db2dab20e46c267d1ff463a",
+  "name": "v3.6.7",
+  "media_type": "application/vnd.oci.image.index.v1+json",
+  "last_updated": "2026-01-29T22:10:31.803866Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:7e35533bb474b848dc796ea34d53fbde8c22b1040bf8226ecb5876378b9ea950"
+    },
+    {
+      "architecture": "ppc64le",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:85ee0ef4d55d1b2663e0bb8bba052b239f26c2437ecc033d15f8159005cfa6a8"
+    },
+    {
+      "architecture": "s390x",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:6221de4db419ed9e451d2d1e612ca4fce29b94c81ccf9b8c5ff8f382134c4c76"
+    },
+    {
+      "architecture": "arm64",
+      "variant": "v8",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:08e593279b2b9bb05485c2634d2827da71248a6763cb34cb5c59a43af9175936"
+    },
+    {
+      "architecture": "arm",
+      "variant": "v6",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:f446661f1b8df612bcc1552d58bc3f6dd2055b9a4cb63d217f040ddf86c3c6ef"
+    },
+    {
+      "architecture": "riscv64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:eb407c9a0df154290ec008e1c69ddd16329f9244d13360b64e94a3953244d79e"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:dc92a19520c1c4e1c827b02350df9256cbcc19d9c2c91d22682f74a5c3db2eb8"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:69e36d5064d83e525d98798c12c2570fb97f4733b497e98538322c64cfb53c9b"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:2b3b5f130e36d06c951effbe08fc40c48cbf9cf4641989a8a7ccd743d1e389df"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:2257fdac009f128474135d8b7fb1ae3a2fe444cdd1715bd08d36d4f3c1d760f4"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:048a869435912cbffe845a38d473dd09d85ddd07c2a813a5228816446d515474"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:8c9968aba234f00db1347ff7dabf197cef9f014fb57f058b797a413299584996"
+    }
+  ]
+}

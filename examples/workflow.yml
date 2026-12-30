@@ -1,0 +1,29 @@
+# Manual check for a copy of this repository. Save under .github/workflows/.
+name: Check published platforms
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: Public image to inspect
+        required: true
+        default: 'nginx:1.30.8-alpine'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: 'stable'
+          cache: false
+      - uses: ./
+        with:
+          image: ${{ inputs.image }}
+          platforms: linux/amd64,linux/arm64
+          confirm: 'true'
+          attempts: '3'
+          interval: 15s

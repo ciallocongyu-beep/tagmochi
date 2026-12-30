@@ -1,0 +1,120 @@
+{
+  "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+  "name": "1.30.8-alpine",
+  "media_type": "application/vnd.oci.image.index.v1+json",
+  "last_updated": "2026-11-25T13:50:52.200463Z",
+  "images": [
+    {
+      "architecture": "amd64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:0616b208d25086f7a903e993626c56193787307fec4423bf7d3ce77194d2b1c5"
+    },
+    {
+      "architecture": "ppc64le",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:e5f009b637c5bb601ceda00b9007741bf47f42b845435ff995dac9ae375ef57f"
+    },
+    {
+      "architecture": "386",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:171f8abc0c86316620ec6f54f4d8e33c290bdb7c7b2767844abc2cb5d7ab61a2"
+    },
+    {
+      "architecture": "s390x",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:01420206024b2430aa7d2ea718d096520129bd9d9b91ddaa4ffd7c4c425bf660"
+    },
+    {
+      "architecture": "arm",
+      "variant": "v7",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:a9db89254c34c51b42fd82d3551acc28e1a4f7e8932e65e182f096d6381abcad"
+    },
+    {
+      "architecture": "arm64",
+      "variant": "v8",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:4bd7abff67b3541b9f2ff905196b1f29d204c167c238af6f05f49f2fb061788f"
+    },
+    {
+      "architecture": "arm",
+      "variant": "v6",
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:dbca1c2717385546532ab350a951646201e292e3dfb66556af41041c6c091a9d"
+    },
+    {
+      "architecture": "riscv64",
+      "variant": null,
+      "os": "linux",
+      "os_version": null,
+      "digest": "sha256:721174bbffe673c8b5f63f9af8d81f5723f4fa77d4f35f6b7066335aa587d540"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:da67ac5d348d43855e00c6930c8f9677cb6aea618e543f046e703760ed3f4c20"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:4d8b5d110347c9157b7bcd80fef8968bb3d91195cf414253183a49b7ca5fb663"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:e0785db0877a2ad8fb5b95e2ff6d96052a265c52259ea70e4bda21fc83335d36"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:a6605454b3f262c0f11c0397655d223dfa19c1afc3745656bb37db3497cf2252"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:22f09559db762b3750be8054ab6558e3985b52f93835cd8b2c01bf23ccf1d5ec"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:bb49fc8a53003e089ddec4ae9b06a6c3e7e8765104252183a0a23e404428be73"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:460d751e57df1a43d6a85e5768987f77f177969619483f3e0fd28d5c0b6bc62f"
+    },
+    {
+      "architecture": "unknown",
+      "variant": null,
+      "os": "unknown",
+      "os_version": null,
+      "digest": "sha256:314b4f12b28c00680384e560953d4fca754390691519d6f5391dfe992e111222"
+    }
+  ]
+}

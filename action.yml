@@ -1,0 +1,51 @@
+name: TagMochi container platform check
+description: Compare public image platforms against a baseline and optional mirror. Requires Go 1.22+ and bash.
+inputs:
+  image:
+    description: Public container reference
+    required: true
+  platforms:
+    description: Comma-separated required platforms
+    default: linux/amd64,linux/arm64
+  baseline:
+    description: Optional previous image. All its platforms must remain available.
+    default: ''
+  mirror:
+    description: Optional second registry reference
+    default: ''
+  attempts:
+    description: Maximum attempts
+    default: '3'
+  interval:
+    description: Duration between attempts
+    default: 10s
+  confirm:
+    description: Wait for two consecutive good observations with stable digests
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Inspect final image platforms
+      shell: bash
+      env:
+        AG_IMAGE: ${{ inputs.image }}
+        AG_PLATFORMS: ${{ inputs.platforms }}
+        AG_BASE: ${{ inputs.baseline }}
+        AG_MIRROR: ${{ inputs.mirror }}
+        AG_ATTEMPTS: ${{ inputs.attempts }}
+        AG_INTERVAL: ${{ inputs.interval }}
+        AG_CONFIRM: ${{ inputs.confirm }}
+      run: |
+        set -euo pipefail
+        for ref in "$AG_IMAGE" "$AG_BASE" "$AG_MIRROR"; do
+          if [[ "$ref" == file:* ]]; then echo 'This action accepts public images only.' >&2; exit 2; fi
+        done
+        [[ -n "$AG_PLATFORMS" && -n "$AG_IMAGE" ]] || exit 2
+        dir="$(mktemp -d)"
+        trap 'rm -f "$dir/tagmochi"; rmdir "$dir"' EXIT
+        (cd "$GITHUB_ACTION_PATH" && GOWORK=off go build -mod=readonly -trimpath -o "$dir/tagmochi" .)
+        args=(--strict --require "$AG_PLATFORMS" --attempts "$AG_ATTEMPTS" --interval "$AG_INTERVAL")
+        if [[ -n "$AG_BASE" ]]; then args+=(--no-loss --base "$AG_BASE"); fi
+        if [[ -n "$AG_MIRROR" ]]; then args+=(--mirror "$AG_MIRROR"); fi
+        if [[ "$AG_CONFIRM" == true ]]; then args+=(--confirm); fi
+        "$dir/tagmochi" "${args[@]}" -- "$AG_IMAGE"

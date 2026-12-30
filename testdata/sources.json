@@ -1,0 +1,134 @@
+[
+  {
+    "file": "prom-before.json",
+    "source": "quay.io/prometheus-operator/prometheus-operator:v0.94.2",
+    "retrieved": "2026-12-30T08:57:37Z",
+    "digest": "sha256:c7edf0379b7271ef1705dce258d2bb73820e299cc95559369e9f6fc3321639ec"
+  },
+  {
+    "file": "prom-broken.json",
+    "source": "quay.io/prometheus-operator/prometheus-operator:v0.95.1",
+    "retrieved": "2026-12-30T08:57:37Z",
+    "digest": "sha256:9c2490af910d58ec2abd77642d340e30bd5e2de5c80fd19ab4b49e28dc7bbb83"
+  },
+  {
+    "file": "prom-after.json",
+    "source": "quay.io/prometheus-operator/prometheus-operator:v0.95.2",
+    "retrieved": "2026-12-30T08:57:37Z",
+    "digest": "sha256:7986c2afa118c9dea07d01c5e1a29555824582e92f6ee8607591d1a7178acf29"
+  },
+  {
+    "file": "traefik-before.json",
+    "source": "traefik@sha256:82d3d16dde0474a51fef00b28de143d48b67f7a27453224d5e7b5aaefff26a97",
+    "retrieved": "2026-12-30T08:57:39Z",
+    "digest": "sha256:82d3d16dde0474a51fef00b28de143d48b67f7a27453224d5e7b5aaefff26a97"
+  },
+  {
+    "file": "traefik-broken.json",
+    "source": "traefik@sha256:9706d904a33e2d66d71376c8277a5bed5a7252d25e8246eb5331500b669829df",
+    "retrieved": "2026-12-30T08:57:39Z",
+    "digest": "sha256:9706d904a33e2d66d71376c8277a5bed5a7252d25e8246eb5331500b669829df"
+  },
+  {
+    "file": "traefik-after.json",
+    "source": "traefik:v3.6.7",
+    "retrieved": "2026-12-30T08:57:38Z",
+    "digest": "sha256:a9890c898f379c1905ee5b28342f6b408dc863f08db2dab20e46c267d1ff463a"
+  },
+  {
+    "file": "box-hub.json",
+    "source": "konard/box:2.7.0",
+    "retrieved": "2026-12-30T08:57:39Z",
+    "digest": "sha256:9ac6727659c4e66116d8cdbdf95ff9829b06bcdb11db6115f7c8d184f48c3a24"
+  },
+  {
+    "file": "box-ghcr.json",
+    "source": "ghcr.io/link-foundation/box:2.7.0",
+    "retrieved": "2026-12-30T08:57:40Z",
+    "digest": "sha256:afc3a9aafe6f513a3c1b19926208876b9331c5a3f44d95c270d79780c4e3984b"
+  },
+  {
+    "file": "nginx.json",
+    "source": "nginx:1.30.8-alpine",
+    "retrieved": "2026-12-30T08:57:39Z",
+    "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+    "file": "neo4j.json",
+    "source": "neo4j:5.26.34",
+    "retrieved": "2026-12-30T08:57:39Z",
+    "digest": "sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88"
+  },
+  {
+    "file": "sdoc-2.0.9.json",
+    "source": "seafileltd/sdoc-server:2.0.9",
+    "retrieved": "2026-12-30T08:57:40Z",
+    "digest": "sha256:5b1bf5a8bfdb8bc5db957e7faee2220111fd6eff00795eaaf172e2f80bb999a5"
+  },
+  {
+    "file": "sdoc-2.0.10.json",
+    "source": "seafileltd/sdoc-server:2.0.10",
+    "retrieved": "2026-12-30T08:57:40Z",
+    "digest": "sha256:c97025a731ee08d67668edd02ee9d08bb5ebc92fa762d96d2cda91de4c11ad04"
+  },
+  {
+    "file": "sdoc-3.0.6.json",
+    "source": "seafileltd/sdoc-server:3.0.6",
+    "retrieved": "2026-12-30T08:57:40Z",
+    "digest": "sha256:324113195143e713a170f41ef894c01346170765a54b1aae3366ef2fe5b3de14"
+  },
+  {
+    "file": "sdoc-3.0.7.json",
+    "source": "seafileltd/sdoc-server:3.0.7",
+    "retrieved": "2026-12-30T08:57:41Z",
+    "digest": "sha256:d07c8dac8298f7c4a6b77bb7814f247ec71f32b662bd3c31ecb06c625ddda8ca"
+  },
+  {
+    "file": "raw-pushgateway-v1.11.5.json",
+    "source": "prom/pushgateway:v1.11.5",
+    "retrieved": "2026-12-30T09:15:21Z",
+    "digest": "sha256:bf6442633f6129d3e3f9861fa14c77bc012d74b33a1dd213d7b458b89ce3cc5d"
+  },
+  {
+    "file": "raw-pushgateway-quay.json",
+    "source": "quay.io/prometheus/pushgateway:v1.11.5",
+    "retrieved": "2026-12-30T09:15:21Z",
+    "digest": "sha256:7332ee96119c0b927a3e64971189d884718939b6102c3e9e047bc11e83715d6f"
+  },
+  {
+    "file": "raw-redmine-7.0.4-trixie.json",
+    "source": "redmine:7.0.4-trixie",
+    "retrieved": "2026-12-30T09:15:22Z",
+    "digest": "sha256:9e37f6727158db28ce263907e840520c98d9620fdd00fd0ad8dc02961543f239"
+  },
+  {
+    "file": "raw-redmine-7.0-trixie.json",
+    "source": "redmine:7.0-trixie",
+    "retrieved": "2026-12-30T09:15:22Z",
+    "digest": "sha256:4da6be0bf06c59c961c04f36e948c8c26bd8a4712510b2ab1a5f73fb7a1889ce"
+  },
+  {
+    "file": "raw-redmine-6.1.7-trixie.json",
+    "source": "redmine:6.1.7-trixie",
+    "retrieved": "2026-12-30T09:15:24Z",
+    "digest": "sha256:a5ba55df60dcc189e42bfc5ee47eaa03221c11d499cce4b8600c030dbb7cb8f1"
+  },
+  {
+    "file": "raw-redmine-6.1-trixie.json",
+    "source": "redmine:6.1-trixie",
+    "retrieved": "2026-12-30T09:15:24Z",
+    "digest": "sha256:a54ed612244f5f00e206725ba95b60219c24b7a20514462ccb690e2702445c36"
+  },
+  {
+    "file": "raw-redmine-6.0.13-trixie.json",
+    "source": "redmine:6.0.13-trixie",
+    "retrieved": "2026-12-30T09:15:23Z",
+    "digest": "sha256:2b37a9cec6bf36214aa360e085ed8f5485eceb7ed47216f91ffff147b1e42250"
+  },
+  {
+    "file": "raw-redmine-6.0-trixie.json",
+    "source": "redmine:6.0-trixie",
+    "retrieved": "2026-12-30T09:15:23Z",
+    "digest": "sha256:a4b6017d50e9640076f23c73d71c639b320c6b5c9af1dca62e44c3e001abc157"
+  }
+]

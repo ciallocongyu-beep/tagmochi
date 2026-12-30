@@ -1,0 +1,36 @@
+name: Bug report
+description: Report a reproducible check, installation or interface problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a suspected security issue, follow SECURITY.md instead.
+        Remove local paths, tokens, private registry names and session URLs.
+  - type: input
+    id: version
+    attributes:
+      label: TagMochi version and platform
+      placeholder: 0.4.0, Windows 11 x64, Japanese desktop UI
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A public image tag or digest, required platforms and UTC observation time help reproduce registry differences.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the status and a minimal redacted error message.
+    validations:
+      required: true
