@@ -1,11 +1,11 @@
 module tagmochi
 
-go 1.22
+go 1.26.0
 
 require (
 	fyne.io/systray v1.12.0
 	github.com/jchv/go-webview2 v0.0.0-20260205173254-56598839c808
-	golang.org/x/sys v0.15.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
